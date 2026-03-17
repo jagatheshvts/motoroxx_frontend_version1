@@ -175,7 +175,9 @@ range = new FormGroup({
 
   getlocation() {
     this.LocalStoreService.getlocations().subscribe((data) => {
-      this.locationOptions = data.response['locations'];
+      // this.locationOptions = data.response['locations'];
+      this.locationOptions = data.response?.locations || [];
+
       console.log('The data inside the location option', this.locationOptions);
     });
   }
